@@ -429,7 +429,7 @@ graph.add_edge("order", "__end__")
 app = graph.compile()</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> Handoff 模式中一个常见的陷阱是"乒乓效应"——Agent A 把控制权交给 Agent B，Agent B 判断不属于自己的职责范围，又转回给 Agent A，如此反复。我们在一个客服系统中曾遇到过 Agent 在"售前"和"售后"之间来回切换了 7 次，最后超时报错。解决方案是在 State 中添加 <code>handoff_count</code> 计数器，超过 3 次就强制转给人工客服。
+    <strong>踩坑模式（教学示意）：</strong> Handoff 模式中一个常见的陷阱是"乒乓效应"——Agent A 把控制权交给 Agent B，Agent B 判断不属于自己的职责范围，又转回给 Agent A，如此反复，直到超时报错。解法是在 State 中添加 <code>handoff_count</code> 计数器，超过阈值就强制转人工（阈值取几由你的业务决定，本仓不给具体数字）。
 </div>
 
 <h2>13.3 LangGraph Supervisor 架构</h2>
@@ -818,7 +818,7 @@ print(result["review_feedback"][:300])</code></pre>
 </table>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们曾在一个项目中将一个复杂任务拆成了 8 个 Agent 并行处理。结果 Token 消耗是单 Agent 方案的 12 倍，但质量只提升了 15%（该组数字为团队内部教学举例，非公开统计）。原因是一些 Agent 在做重复工作（都去检索了同一份资料），另外一些 Agent 的职责划分不够清晰（研究 Agent 和数据分析 Agent 的工作有约 40% 重叠）。最佳实践是：从 2-3 个 Agent 开始，逐步增加，每次增加都要确认"这个新 Agent 带来了独特的价值而非重复劳动"。
+    <strong>踩坑模式（教学示意）：</strong> 把复杂任务拆成多个 Agent 并行处理，常见结果是：Token 消耗成倍上升，而质量提升有限——因为一些 Agent 在做重复工作（都去检索了同一份资料），另一些 Agent 的职责划分不够清晰（研究 Agent 和数据分析 Agent 的工作大面积重叠）。本仓未重算具体倍数，不引百分比数字。最佳实践是：从 2-3 个 Agent 开始，逐步增加，每次增加都要确认"这个新 Agent 带来了独特的价值而非重复劳动"。
 </div>
 
 <h2>本章小结</h2>
