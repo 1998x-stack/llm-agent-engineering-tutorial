@@ -227,7 +227,7 @@ code{overflow-wrap:anywhere}
 
 <h1>第15章 AutoGen 核心架构</h1>
 
-<p>从第 8 章到第 14 章，我们系统地学习了 LangChain / LangGraph 生态。从这一章开始，我们将把目光转向微软阵营的 Agent 框架——<strong>AutoGen</strong>。如果你在 2024-2025 年间关注过 AI Agent 领域，一定对 AutoGen 不陌生：它由微软研究院推出，凭借"多 Agent 对话"的核心理念迅速走红，在 GitHub 上获得了超过 3.5 万颗 Star。</p>
+<p>从第 8 章到第 14 章，我们系统地学习了 LangChain / LangGraph 生态。从这一章开始，我们将把目光转向微软阵营的 Agent 框架——<strong>AutoGen</strong>。如果你在 2024-2025 年间关注过 AI Agent 领域，一定对 AutoGen 不陌生：它由微软研究院推出，凭借"多 Agent 对话"的核心理念迅速走红，在 GitHub 上获得了超过 3.5 万颗 Star（该数字未在本仓重新统计，具体数字以项目主页为准）。</p>
 
 <p>要理解 AutoGen 为什么被设计成这样，可以从它要解决的问题入手。上手 AutoGen 会遇到的一个典型场景是：用纯手写代码实现 Agent 间通信时，消息路由、对话管理、角色分配都得自己实现，代码量与出错点都很高。AutoGen 把这些机制内置了：你只需要定义 Agent 的角色和工具，剩下的对话流程由框架自动管理。这种“开箱即用”的体验是它迅速走红的主要原因（这是对框架设计意图的说明，并非某个项目的迁移记录）。</p>
 
