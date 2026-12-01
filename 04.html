@@ -521,7 +521,7 @@ def evaluate_prompt(system_prompt, test_cases):
 </code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 2024 年我接手过一个项目，同事为客服 Agent 的 System Prompt 迭代了 20 多个版本，但没有做任何回归测试。结果他最后一个版本"优化"了回答的语气，让 Agent 更友善——但同时也让 Agent 在某些场景下变得过于"乐于助人"，开始替用户做它本不该做的事（比如直接修改订单状态）。一篇 Prompt 改动的回滚花了整整两天时间。从那以后，我们的流程中永远有一条铁律：<strong>任何 Prompt 修改必须通过测试集才能上线</strong>。
+    <strong>踩坑实录（教学示意，非真实交付记录）：</strong> 设想一个常见的情形：一个团队为客服 Agent 的 System Prompt 迭代了 20 多个版本，却从未做回归测试。最后一个版本“优化”了回答的语气，让 Agent 更友善——但同时也让它在某些场景下变得过于“乐于助人”，开始替用户做它本不该做的事（比如直接修改订单状态）。这样的 Prompt 改动回滚起来往往比写新功能还费时。因此流程里应该永远有一条铁律：<strong>任何 Prompt 修改必须通过测试集才能上线</strong>。
 </div>
 
 <h2>4.5 防止 Prompt 注入攻击</h2>
