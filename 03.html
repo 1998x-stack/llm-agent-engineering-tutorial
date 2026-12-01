@@ -635,7 +635,7 @@ os.environ["LANGCHAIN_PROJECT"] = "llm-agent-tutorial"
 </code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 刚开始使用 LangSmith 的时候，我犯了一个典型错误——所有调试日志都打印到控制台，结果在 ReAct 循环中每步输出几百行，根本看不清。后来我养成了"三步日志法"：每一步只记录 Thought 的摘要（前 100 字符）、Action 的名称和关键参数、Observation 的长度和摘要。这样即使 Agent 执行了 20 步，你也能一眼看出它在做什么、卡在了哪里。
+    <strong>踩坑模式（教学示意）：</strong> 刚开始用 LangSmith 时一个典型错误是——所有调试日志都打印到控制台，结果在 ReAct 循环中每步输出几十上百行，根本看不清。可以改用"三步日志法"：每一步只记录 Thought 的摘要（前 100 字符）、Action 的名称和关键参数、Observation 的长度和摘要。这样即使 Agent 执行了 20 步，你也能一眼看出它在做什么、卡在了哪里。
 </div>
 
 <h2>本章小结</h2>
