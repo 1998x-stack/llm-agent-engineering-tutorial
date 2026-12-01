@@ -366,7 +366,7 @@ result = agent.invoke({"input": "我的身份证是110101199001011234，帮我�
 # 模型实际看到的是："我的身份证是******************，帮我查一下订单"</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们早期部署 PII 脱敏时遇到过一个尴尬的问题——某用户的用户名是 "ILoveYou3000"，被正则识别成了信用卡号（因为包含数字序列），直接被脱敏成了 "ILove****"。后来我们在 allowlist 里加上了用户名相关的 context 规则，才解决这个误伤问题。PII 识别的精准度需要结合业务上下文不断优化。
+    <strong>踩坑模式（教学示意）：</strong> PII 脱敏有一个尴尬的失败模式——用户名里含长数字序列（比如 "ILoveYou3000"）时，正则可能把它识别成信用卡号，于是被脱敏成 "ILove****"。修法是在 allowlist 里补上用户名相关的 context 规则，避免误伤。PII 识别的精准度需要结合业务上下文不断优化。
 </div>
 
 <h2>9.3 Human-in-the-loop 审批流程</h2>
@@ -482,7 +482,7 @@ agent = create_agent(
 </table>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们曾遇到过一个特别隐蔽的 Fallback 问题——某个深夜 OpenAI 的 GPT-4o 服务降级，Fallback 自动切换到 Claude。但问题在于，我们的 Prompt 是为 GPT 优化的（包含大量 System Message 中的格式要求），Claude 理解方式不同，导致输出格式完全不对，下游解析全部崩溃。所以 Fallback 不仅仅是"换个模型"，还需要考虑 Prompt 适配。如今我们在每个 Fallback 链中都加入一层 Prompt 适配中间件。
+    <strong>踩坑模式（教学示意）：</strong> 一个特别隐蔽的 Fallback 问题是：主模型服务降级、自动切到另一个厂商的模型，而原来的 Prompt 是按主模型调优的（System Message 里有大量格式要求），换模型后理解方式不同，输出格式不再符合预期，下游解析随之失败。所以 Fallback 不只是"换个模型"，还需要一层 Prompt 适配。实践中可以在每个 Fallback 链里加一个 Prompt 适配中间件。
 </div>
 
 <h2>9.5 内容审核与安全过滤</h2>
