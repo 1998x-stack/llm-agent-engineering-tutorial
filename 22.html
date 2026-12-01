@@ -468,7 +468,7 @@ async def main():
 </table>
 
 <div class="highlight">
-    <strong>Google ADK 的独特优势：</strong> 超长上下文让 ADK Agent 在处理大型文档、长对话历史、大规模代码库时表现尤为出色。我们曾经测试过——ADK Agent 可以在一次上下文中加载整个 Python 项目的所有源文件（约 50K 行代码）并进行分析，这在其他框架中几乎不可能做到。
+    <strong>Google ADK 的独特优势：</strong> 超长上下文让 ADK Agent 在处理大型文档、长对话历史、大规模代码库时表现尤为出色。在模型上下文窗口足够大时，ADK Agent 可以一次加载一个项目的全部源文件并整体分析，这在窗口较小的配置下几乎不可能做到（本仓未做过这类对比运行，不引具体行数或性能数字）。
 </div>
 
 <h2>22.3 Claude Agent SDK：Safety-first 设计</h2>
