@@ -509,7 +509,7 @@ app = graph.compile(
 )</code></pre>
 
 <div class="highlight">
-    <strong>终止条件的"黄金三角"：</strong> 一个健壮的 Agent 循环应该同时设置三种终止条件：（1）<strong>任务完成</strong>——Agent 自认为任务已完成（正常终止）；（2）<strong>最大步数</strong>——超出 recursion_limit（安全网）；（3）<strong>超时时间</strong>——超出 max_execution_time（最后防线）。三者缺一不可。我在生产中见过太多只设了步数限制、结果 Agent 在步数限制内死循环吃光 Token 的案例。
+    <strong>终止条件的"黄金三角"：</strong> 一个健壮的 Agent 循环应该同时设置三种终止条件：（1）<strong>任务完成</strong>——Agent 自认为任务已完成（正常终止）；（2）<strong>最大步数</strong>——超出 recursion_limit（安全网）；（3）<strong>超时时间</strong>——超出 max_execution_time（最后防线）。三者缺一不可。只设步数限制而不设超时与完成判定，是常见的缺陷模式：Agent 会在步数上限内反复调用同一个工具、把 Token 预算吃光，却始终没有前进一步（这是机制层面的分析，不是对某个生产事故的描述）。
 </div>
 
 <h2>11.4 Time-travel 调试：回放与分支</h2>
