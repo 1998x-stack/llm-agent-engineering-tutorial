@@ -441,7 +441,7 @@ crew = Crew(
 </table>
 
 <div class="highlight">
-    <strong>选型建议：</strong> 初次使用 CrewAI 时，建议从 Sequential 模式开始。等你对团队成员的行为模式有了足够的了解后，再尝试 Hierarchical 模式。我们团队的经验是：能用 Sequential 解决的问题，就不要用 Hierarchical——简单可靠比灵活强大更重要。
+    <strong>选型建议：</strong> 初次使用 CrewAI 时，建议从 Sequential 模式开始。等你对团队成员的行为模式有了足够的了解后，再尝试 Hierarchical 模式。一条值得遵循的经验是：能用 Sequential 解决的问题，就不要用 Hierarchical——简单可靠比灵活强大更重要。
 </div>
 
 <h2>21.4 工具集成与 MCP 支持</h2>
@@ -585,7 +585,7 @@ print(final_output)
 </code></pre>
 
 <div class="highlight">
-    <strong>实战效果：</strong> 在我们团队的日常使用中，这个 Content Crew 可以在 10-15 分钟内完成从选题研究到初稿输出的全流程。质量方面——经过审核官把关后的文章，基本达到了"可以直接发布"的水平（当然，涉及敏感数据或重要观点时，仍然建议人工 review）。最让我们惊喜的是，审核官 Agent 经常能发现人类作者容易忽略的细节问题。
+    <strong>能力边界提醒：</strong> Content Crew 这类流水线把选题研究、写作与审稿串成一条自动链路，适合产出“可直接进入人工审核”的初稿。但请不要把它当成“发布即成品”：具体耗时取决于模型速度与任务长度（本仓未重算，不引具体分钟数），而涉及敏感数据或重要观点时，仍然必须人工 review。真正的收益点在于可审阅的环节——审稿官 Agent 的角色约束常常能挑出别扭的句式与缺失的论据，而作者本人容易视而不见。
 </div>
 
 <h2>21.6 CrewAI vs LangGraph 选型对比</h2>
