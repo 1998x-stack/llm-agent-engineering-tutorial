@@ -326,7 +326,7 @@ code{overflow-wrap:anywhere}
 <p>下面是一些经过实战验证的 Token 压缩技巧：</p>
 
 <h3>System Prompt 精简</h3>
-<p>很多人的 System Prompt 过于冗长，充满了"你是一个友好的 AI 助手"这类对模型行为没有实质影响的套话。我见过最夸张的一个 System Prompt 超过 3000 Token，其中一半是冗余描述。压缩 System Prompt 可以采用以下方法：</p>
+<p>很多人的 System Prompt 过于冗长，充满了“你是一个友好的 AI 助手”这类对模型行为没有实质影响的套话。冗余描述的占比往往远高于必要信息（具体 token 数取决于项目与模型，这里不给具体实例的数字）。压缩 System Prompt 可以采用以下方法：</p>
 
 <ul>
     <li><strong>移除身份声明：</strong> 对于工具调用型 Agent，"你是谁"并不重要，重要的是"你要做什么"。</li>
