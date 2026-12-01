@@ -409,7 +409,7 @@ svg [hidden]{display:none}
 </code></pre>
 
 <div class="warning">
-    <strong>踩坑模式（教学示意）：</strong> 多模型切换时有一个隐蔽的坑——OpenAI 和 Anthropic 对工具描述的处理方式不同。OpenAI 对工具描述的 Token 消耗和重要性都很高，于是常见的做法是把说明写得很详细。但换成 Anthropic 的模型时，同样详细的描述反而可能造成混淆——对工具描述更"敏感"——描述越简洁，模型选择越准确。这提醒我们：<strong>工具定义应该针对不同模型提供商做定制优化，不要盲目复用</strong>。
+    <strong>踩坑模式（教学示意）：</strong> 多模型切换时有一个隐蔽的坑——OpenAI 和 Anthropic 对工具描述的处理方式不同。OpenAI 对工具描述的 Token 消耗和重要性都很高，于是常见的做法是把说明写得很详细。但换成 Anthropic 的模型时，同样详细的描述反而可能造成混淆：Anthropic 的模型对工具描述更"敏感"，描述越简洁，模型选择越准确。这提醒我们：<strong>工具定义应该针对不同模型提供商做定制优化，不要盲目复用</strong>。
 </div>
 
 <h2>5.3 @tool 装饰器与类型安全</h2>
