@@ -415,7 +415,7 @@ token_chunks = token_splitter.split_documents(documents)</code></pre>
 </table>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们曾经在处理一份 PDF 格式的技术白皮书时，RecursiveCharacterTextSplitter 把一张重要的对比表格从中间切开了——上半部分在一段里，下半部分在另一段里。向量检索时这两段都不包含完整的表格信息，导致 Agent 给出的答案完全错误。后来改用按文档结构分块（保留表格完整性），问题才解决。路径是：先按文档结构分大块，再对文本段落做递归分块。
+    <strong>踩坑模式（教学示意）：</strong> 设想一份 PDF 白皮书，<code>RecursiveCharacterTextSplitter</code> 按字符数切块时把一张重要的对比表格从中间切开——上半部分在一段里，下半部分在另一段里。向量检索时这两段都不包含完整的表格信息，Agent 就会给出错误的答案。修法是按文档结构分块、保证表格完整。路径是：先按文档结构分大块，再对文本段落做递归分块。
 </div>
 
 <h2>12.3 Embedding 模型与向量库选型</h2>
@@ -753,7 +753,7 @@ result = app.invoke({
 print(result["answer"])</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 在我们的 Agentic RAG 上线初期，遇到了一个典型的"检索幻觉"问题。当用户问一个知识库中不存在的问题时，Agent 不甘心说"不知道"，而是会检索到一些语义相近但不相关的文档，然后编造答案。解决方法是给 Agent 的 prompt 中加上一句强制约束："如果检索到的文档与问题不相关，必须回答'知识库中未找到相关信息'，不得自行编造。"加上这一条后，幻觉率从 18% 降到了 3%。
+    <strong>踩坑模式（教学示意）：</strong> Agentic RAG 上线后常见的"检索幻觉"是：用户问一个知识库中不存在的问题时，Agent 不甘心说"不知道"，而是检索到一些语义相近但不相关的文档，然后编造答案。修法是在 prompt 里加一句强制约束："如果检索到的文档与问题不相关，必须回答'知识库中未找到相关信息'，不得自行编造。"（改善幅度取决于检索质量与问题分布，本仓没有重算，不给百分比。）
 </div>
 
 <h2>本章小结</h2>
