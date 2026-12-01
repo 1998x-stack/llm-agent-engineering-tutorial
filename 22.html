@@ -227,7 +227,7 @@ code{overflow-wrap:anywhere}
 
 <h1>第22章 厂商原生 SDK</h1>
 
-<p>2026 年初的一个下午，我在重构一个跨平台的 Agent 系统时遇到了一个让人头疼的问题：系统同时接入了 OpenAI、Anthropic 和 Google 的模型，但每个厂商都有自己的 Agent SDK——OpenAI 有 Agents SDK，Anthropic 有 Claude Agent SDK，Google 有 ADK。三个 SDK 各有各的抽象方式、各有各的术语体系、各有各的最佳实践。项目代码中充斥着适配层和兼容代码，维护成本直线上升。</p>
+<p>设想一个跨平台 Agent 系统常见的困局（教学示意，不是某个真实项目的记录）：系统同时接入了 OpenAI、Anthropic 和 Google 的模型，但每个厂商都有自己的 Agent SDK——OpenAI 有 Agents SDK，Anthropic 有 Claude Agent SDK，Google 有 ADK。三个 SDK 各有各的抽象方式、各有各的术语体系、各有各的最佳实践。项目代码中充斥着适配层和兼容代码，维护成本直线上升。</p>
 
 <p>这引出了一个核心问题：<strong>我们是应该用一个第三方框架（如 LangChain 或 OpenManus）来统一封装，还是直接使用厂商原生 SDK？</strong> 两种方案各有利弊。这章我们就来深入剖析三大厂商的官方 Agent SDK，看看它们各自的设计哲学和适用场景。</p>
 
