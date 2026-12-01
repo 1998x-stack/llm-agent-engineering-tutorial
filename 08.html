@@ -436,7 +436,7 @@ result = model.invoke("Explain quantum computing")</code></pre>
 </table>
 
 <div class="tip">
-    <strong>实践建议：</strong> 在我们的项目中，"主模型 + Mini 模型 + 友商模型"的三层 Fallback 配置是最常见的生产级设置。GTP-4o 处理复杂推理，GPT-4o-mini 在限流时顶上，Claude Sonnet 作为跨厂商的最后防线。这样单模型故障也不会影响整体服务。
+    <strong>实践建议：</strong> "主模型 + Mini 模型 + 友商模型"的三层 Fallback，是一种常见的生产级设置思路（本仓未统计过采用比例）。GPT-4o 处理复杂推理，GPT-4o-mini 在限流时顶上，Claude Sonnet 作为跨厂商的最后防线。这样单模型故障也不会影响整体服务。
 </div>
 
 <h2>8.4 Runnable 协议与链式调用</h2>
@@ -607,7 +607,7 @@ print(f"最终回答：{result['output']}")
 print(f"中间步骤：{result['intermediate_steps']}")</code></pre>
 
 <div class="tip">
-    <strong>生产实践：</strong> 上面的代码中，我们使用了 FallbackModel 实现跨厂商高可用、ToolSpec 的 middleware 做限流和日志、ConversationBufferMemory 保留对话上下文。这套配置已经在我们的项目中稳定运行了 6 个月以上，月均处理超过 50 万次 Agent 调用。关键是——所有代码加起来不到 60 行。
+    <strong>生产实践：</strong> 上面的代码用 FallbackModel 实现跨厂商高可用、用 ToolSpec 的 middleware 做限流和日志、用 ConversationBufferMemory 保留对话上下文。把这些职责拆开，而不是全堆在一个巨大的 Agent 类里，是这套写法的主要好处（本仓没有这组 Fallback 配置的运行时长或调用量数据，因此不给规模数字）。
 </div>
 
 <h2>本章小结</h2>
