@@ -535,7 +535,7 @@ analytics_tool = ToolSpec(
 <p>工具中间件是 1.x 的另一个亮点。它允许你在工具调用链上插入横切关注点——日志记录、频率控制、调用审计、缓存，而无需修改工具本身的业务逻辑。我们会在第 9 章详细讲解中间件系统的完整用法。</p>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 在 1.x 中使用 <code>@tool</code> 装饰器时，函数签名中的类型注解非常重要。如果参数没有类型注解，LangChain 会将其视为字符串类型。我们有一次给 <code>count_users</code> 工具的参数没加 <code>int</code> 注解，结果模型传入 "五百" 这样的中文数字，工具直接报错。加上 <code>min_age: int</code> 注解后，模型会自动转换成数字，问题解决。
+    <strong>踩坑模式（教学示意）：</strong> 在 1.x 中使用 <code>@tool</code> 装饰器时，函数签名中的类型注解非常重要。如果参数没有类型注解，LangChain 会将其视为字符串类型。如果参数漏了 <code>int</code> 注解，模型就可能传入 "五百" 这样的中文数字，工具直接报错。加上 <code>min_age: int</code> 注解后，模型会自动转换成数字，问题解决。
 </div>
 
 <h2>8.6 生产级 Agent 示例代码</h2>
