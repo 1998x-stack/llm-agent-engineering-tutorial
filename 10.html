@@ -592,7 +592,7 @@ latest_state = postgres_saver.get(
 </table>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们在生产环境刚上 LangGraph 时犯了一个低级错误——没有给 thread_id 设置 TTL（过期时间）。结果每个用户对话的 Checkpoint 都在 PostgreSQL 中永久保留，三个月后数据库暴涨了 200GB。后来加了自动清理策略：对话结束后 7 天删除 Checkpoint，活跃对话的 Checkpoint 只保留最近 50 个节点。如果你的 Checkpoint 存储持续增长，别忘了配置清理策略。
+    <strong>踩坑模式（教学示意）：</strong> 第一天上生产 LangGraph 时一个低级的错误是：没有给 thread_id 设置 TTL（过期时间）。结果是每个用户对话的 Checkpoint 都在数据库里永久保留，存储量随用户数单调增长、不会自行回落。修法是设置自动清理策略：对话结束后过一段时间删除 Checkpoint，活跃对话只保留最近若干个节点（阈值按你的审计需求定，本仓不给具体数字）。如果你的 Checkpoint 存储持续增长，别忘了配置清理策略。
 </div>
 
 <h2>10.5 Postgres/Redis/SQLite 后端配置</h2>
