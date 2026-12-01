@@ -359,7 +359,7 @@ print(result["output"])</code></pre>
 )</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 我们团队在 2025 年底第一次迁移到 1.x 时，最大的坑来自 <code>max_iterations</code> 的默认值。旧版本默认是 15，1.x 改为 5。结果所有 Agent 在复杂任务上频繁返回不完整结果，排查了半天才发现是这个参数变化。升级后建议根据任务复杂度显式设置这个值。
+    <strong>升级注意点：</strong> 迁移到 LangGraph 1.x 时一个常见的坑来自 <code>max_iterations</code> 的默认值。旧版本默认是 15，1.x 改为 5。参数一变，复杂任务就容易在默认步数内提前返回不完整结果，而报错信息并不会指向它。升级后建议根据任务复杂度显式设置这个值（具体默认值请以对应版本的官方文档为准）。
 </div>
 
 <h2>8.3 模型封装：ChatModel 与 LLM 抽象</h2>
