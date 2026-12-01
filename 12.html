@@ -540,7 +540,7 @@ results = compression_retriever.invoke("RAG 的三个阶段是什么？")
 # 返回的是压缩后的、只包含相关内容的文档片段</code></pre>
 
 <div class="highlight">
-    <strong>Rerank 的收益：</strong> 根据我们团队 2026 年初的内部测评，加入 Rerank 后，检索结果的 Top-5 准确率（Precision@5）从 72% 提升到了 91%。代价是每次检索增加了约 200ms 的延迟。如果对延迟敏感，可以考虑用更轻量的 Cross-Encoder 模型（如 ms-marco-TinyBERT-L-2-v2）替代 BGE-Reranker。
+    <strong>Rerank 的收益：</strong> 加入 Rerank 后，召回阶段多拿回的长尾文档会被重新排序，检索结果的前几名通常能更贴近问题——这是在 RAG 里加一层 Cross-Encoder 重排的主要动机（教学示意：具体提升幅度因数据集、query 分布与基础检索器差异很大，必须在自己的评测集上测；本仓没有重算，故不引用具体百分比）。代价是延迟：每个候选对都要跑一次模型前向，候选数越多延迟越高。如果对延迟敏感，可以考虑用更轻量的 Cross-Encoder 模型（如 ms-marco-TinyBERT-L-2-v2）替代 BGE-Reranker。
 </div>
 
 <h2>12.5 Agentic RAG：自适应检索决策</h2>
