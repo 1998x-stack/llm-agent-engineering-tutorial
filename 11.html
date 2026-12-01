@@ -312,7 +312,7 @@ graph.set_finish_point("close")</code></pre>
     return decision</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> 条件边函数中有一个容易忽略的细节——路由函数的名字会出现在每个 Checkpoint 中。我们曾把一个路由函数命名为 <code>f</code>（图省事），结果在 LangSmith 调试时完全看不懂 Trace 信息。建议路由函数用有语义的名字，比如 <code>route_by_intent</code>、<code>should_continue</code>、<code>quality_gate</code>。这对后期调试和团队协作非常有帮助。
+    <strong>踩坑模式（教学示意）：</strong> 条件边函数中有一个容易忽略的细节——路由函数的名字会出现在每个 Checkpoint 中。如果把路由函数命名为 <code>f</code> 之类（图省事），调试 Trace 时就会完全看不懂哪个节点在做什么。建议路由函数用有语义的名字，比如 <code>route_by_intent</code>、<code>should_continue</code>、<code>quality_gate</code>。这对后期调试和团队协作非常有帮助。
 </div>
 
 <h2>11.2 循环构建与自反思模式</h2>
@@ -558,7 +558,7 @@ fork_result = app.invoke(
 )</code></pre>
 
 <div class="warning">
-    <strong>踩坑实录：</strong> Time-travel 分支功能在调试阶段百试百灵，但第一次部署到生产时我们遇到了一个性能问题——每个用户会话的 Checkpoint 越来越多，replay 时加载历史 Checkpoint 越来越慢。解决方案是设置 Checkpoint 的保留策略：只保留最近 20 个 Checkpoint，超过的自动归档到冷存储。这样既保留了 Time-travel 的能力，又控制了存储成本和查询延迟。
+    <strong>踩坑模式（教学示意）：</strong> Time-travel 分支功能在调试阶段百试百灵，但上生产后会遇到一个性能问题——每个用户会话的 Checkpoint 越积越多，replay 时加载历史 Checkpoint 越来越慢。解法是设置 Checkpoint 的保留策略：只保留最近若干个，超出的归档到冷存储。这样既保留了 Time-travel 的能力，又控制了存储成本和查询延迟。
 </div>
 
 <h2>11.5 超时与中断处理</h2>
